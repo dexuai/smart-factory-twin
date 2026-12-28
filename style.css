@@ -24,6 +24,13 @@ h1{font-size:20px;margin:0;letter-spacing:.04em}
 .github svg{width:15px;height:15px}
 .github:hover{background:var(--mint)}
 .github:focus-visible{outline:2px solid #005d4c;outline-offset:2px}
+#language{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#005d4c;border:1px solid var(--line);padding:7px 10px}
+#language svg{width:16px;height:16px}
+.top{white-space:nowrap}
+:lang(en) h1{letter-spacing:0}
+html:lang(en) .bucket{padding-left:clamp(7px,1vw,18px)}
+html:lang(en) .step{white-space:normal;gap:9px;line-height:1.4}
+html:lang(en) .step small{flex-shrink:0}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,23.8vw,380px);gap:var(--gap);height:calc(100dvh - 64px);min-height:650px;padding:var(--gap)}
 .left,aside{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:0;min-width:0}
 .left{display:flex;flex-direction:column}
@@ -125,7 +132,16 @@ body.expanded aside,body.expanded .top,body.expanded #ledger{display:none}
  .expanded .viewport{height:auto;flex:1}
  .top{padding:0 14px;gap:10px}.lineName,.divider{display:none}
 }
-@media(max-width:740px){.edition{display:none}}
+@media(max-width:1170px){.lineName,.divider{display:none}}
+@media(max-width:970px){.edition{display:none}}
+@media(max-width:840px){
+ .top{gap:6px;padding:0 12px}.plantIcon,.github span{display:none}
+ .top h1{font-size:17px;letter-spacing:0}.top button,.github{padding:7px 8px;font-size:13px}
+}
+@media(min-width:661px) and (max-width:1120px){
+ html:lang(en) .hint{display:none}
+ html:lang(en) .views,html:lang(en) .toggles{font-size:12px}
+}
 @media(max-width:660px){
  .top{height:53px;padding:0 10px;gap:7px}.plantIcon{width:24px}
  .github{font-size:12px;padding:8px 5px;gap:3px}
@@ -148,7 +164,30 @@ body.expanded aside,body.expanded .top,body.expanded #ledger{display:none}
  .device-group{padding-bottom:7px}.volume{padding:5px 0}.volume b{font-size:26px}footer{padding:8px}
  .tabs button{padding:12px 3px 10px}
 }
-@media(max-width:510px){.plantIcon,.github span{display:none}}
-@media(max-width:425px){#status{font-size:0;padding:0;background:none}}
-@media(max-width:395px){.top{gap:4px;padding:0 8px}.views button{padding:5px}}
-@media(max-width:350px){.top{gap:2px;padding:0 5px}.top h1{font-size:15px}.top button{padding:7px 4px}.github svg{display:none}}
+@media(max-width:600px){
+ .top{display:grid;grid-template-columns:1fr auto auto;gap:2px 8px;height:auto;padding:6px 12px}
+ #language{grid-column:3;grid-row:1;padding:6px 7px}
+ #status{justify-self:center}
+ .github{margin:0;justify-self:start;padding:7px 0}
+ .github span{display:inline}
+ html:lang(en) .views{right:5px;justify-content:space-around}
+ html:lang(en) .views button{padding:6px 4px}
+ html:lang(en) .follow{left:auto;right:54px;transform:none;padding:9px}
+ html:lang(en) .bucket{padding-left:5px}
+}
+@media(max-width:420px){
+ .top{gap:2px 5px;padding:5px 9px}
+ .top h1{font-size:15px}
+ html:lang(en) .toggles button{padding:6px 5px}
+ html:lang(en) .follow svg{display:none}
+}
+@media(max-width:370px){
+ .top h1{font-size:14px}
+ #language svg{display:none}
+ #status{font-size:0;padding:0;background:none}
+ .views button{padding:5px}
+ html:lang(en) .views button{font-size:10px;padding:6px 3px}
+ html:lang(en) .toggles{font-size:10px}
+ html:lang(en) .follow{font-size:11px;padding:8px 6px;right:49px}
+ html:lang(en) .bucket{font-size:10px}
+}

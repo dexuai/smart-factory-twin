@@ -9,15 +9,17 @@
 body{margin:0;background:#f6f6f2;color:#192828;font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 main{max-width:1180px;margin:auto;padding:4vh 4vw}
 header,.bar,.actions,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
-header{border-bottom:2px solid;padding-bottom:15px;letter-spacing:.06em}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;border-bottom:2px solid;padding-bottom:15px;letter-spacing:.02em}
 header strong{font-size:19px}
+header small{grid-column:1}
+#language{grid-column:2;grid-row:1 / 3;align-self:center;white-space:nowrap;color:#005d4c}
 small,.sub,dt{color:#546568}
 h1{font-size:clamp(26px,3.8vw,46px);margin:0;line-height:1.25;letter-spacing:-.025em}
 .row{margin:4vh 0 1vh;align-items:baseline}
 #clock{font:600 clamp(18px,2.4vw,28px) ui-monospace,monospace}
 #scene{display:block;width:100%;height:auto}
 figure{margin:0;overflow:hidden}
-figcaption{display:flex;gap:20px;margin:8px 0 20px;font-size:14px;color:#546568}
+figcaption{display:flex;flex-wrap:wrap;gap:6px 20px;margin:8px 0 20px;font-size:14px;color:#546568}
 figcaption b{display:inline-block;height:12px;width:12px;margin:0 5px 0 0;background:#e47528;border:1.5px solid #253434}
 figcaption span+span b{background:#00756c}
 dl{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #bbc8c5}
@@ -27,13 +29,14 @@ dd{margin:5px 0 0;font-size:clamp(16px,2.2vw,24px);font-weight:600}
 button,select{background:transparent;border:1px solid #a6b7b7;padding:10px 16px;min-height:45px;color:inherit;border-radius:5px;font:inherit;cursor:pointer}
 #play{background:#163c3c;color:white;border-color:#163c3c;min-width:110px}
 button:hover,select:hover{border-color:#142b2a}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #005d4c;outline-offset:3px}
 .actions{justify-content:start;gap:10px}
 #time{width:100%;accent-color:#00756c;cursor:pointer;margin:8px 0 18px}
 footer{font-size:14px;margin-top:32px;color:#546568}
 @media(max-width:650px){main{padding:24px 5vw}header{gap:4px}header strong{font-size:16px}header small{font-size:12px}dl{grid-template-columns:1fr 1fr}figure{margin:0 -3vw}.actions{gap:6px}.row{margin:28px 0 12px}.bar{gap:12px}dd{word-break:break-word}figcaption{margin:8px 3vw}button,select{padding:9px 12px}#play{min-width:84px}label{font-size:14px}footer{margin-top:21px}}
 </style>
 <main>
-<header><strong>数字孪生入门</strong><small>离线教学 · 虚构数据 · 无设备连接</small></header>
+<header><strong data-copy="heading">数字孪生入门</strong><small data-copy="subtitle">离线教学 · 虚构数据 · 无设备连接</small><button id="language" type="button" aria-label="Switch to English" title="Switch to English">English</button></header>
 <div class="row"><h1 id="phase">备料</h1><span id="clock">00.0 / 30 s</span></div>
 <figure>
 <svg id="scene" role="img" aria-label="模拟小车把橙色工件送到机械臂，装入机床加工后送检" viewBox="0 0 1120 356" xmlns="http://www.w3.org/2000/svg">
@@ -63,24 +66,24 @@ footer{font-size:14px;margin-top:32px;color:#546568}
  <rect id="piece" x="-21" y="-13" width="42" height="26" rx="5" fill="#e47528"/>
 </g>
 <g fill="#213832" font-size="30" font-weight="600" text-anchor="middle">
- <text x="88" y="325">备料</text><text x="471" y="325">交接</text><text x="682" y="325">加工</text><text x="1028" y="325">检验</text>
+ <text x="88" y="325" data-copy="materials">备料</text><text x="471" y="325" data-copy="handoff">交接</text><text x="682" y="325" data-copy="machining">加工</text><text x="1028" y="325" data-copy="inspection">检验</text>
 </g>
 </svg>
-<figcaption><span><b></b>工件</span><span><b></b>搬运车</span><span>拖动时间轴查看交接</span></figcaption>
+<figcaption><span><b></b><span data-copy="part">工件</span></span><span><b></b><span data-copy="vehicle">搬运车</span></span><span data-copy="scrub">拖动时间轴查看交接</span></figcaption>
 </figure>
 <dl>
-<div><dt>工件位置</dt><dd id="owner"></dd></div>
-<div><dt>机床</dt><dd id="machine"></dd></div>
-<div><dt>模拟转速</dt><dd id="rpm"></dd></div>
-<div><dt>质检</dt><dd id="quality"></dd></div>
+<div><dt data-copy="location">工件位置</dt><dd id="owner"></dd></div>
+<div><dt data-copy="cnc">机床</dt><dd id="machine"></dd></div>
+<div><dt data-copy="speed">模拟转速</dt><dd id="rpm"></dd></div>
+<div><dt data-copy="quality">质检</dt><dd id="quality"></dd></div>
 </dl>
 <input type="range" aria-label="播放时间（秒）" id="time" min="0" max="30" value="0" step=".05">
 <div class="bar">
-<div class="actions"><button id="play">开始</button><button id="reset">回到起点</button>
-<select id="rate" aria-label="播放速度"><option value=".5">0.5 倍</option><option selected value="1">1 倍</option><option value="3">3 倍</option></select></div>
-<label>模拟结果　<select id="result"><option value="pass">合格</option><option value="reject">隔离</option></select></label>
+<div class="actions"><button id="play">开始</button><button id="reset" data-copy="reset">回到起点</button>
+<select id="rate" aria-label="播放速度"><option value=".5" data-copy="rateHalf">0.5 倍</option><option selected value="1" data-copy="rateOne">1 倍</option><option value="3" data-copy="rateThree">3 倍</option></select></div>
+<label><span data-copy="result">模拟结果</span>　<select id="result"><option value="pass" data-copy="pass">合格</option><option value="reject" data-copy="reject">隔离</option></select></label>
 </div>
-<footer>按时间重新计算每个位置。换一个质检结果，再看末尾的工件去向。运动只作教学示意。</footer>
+<footer data-copy="footer">按时间重新计算每个位置。换一个质检结果，再看末尾的工件去向。运动只作教学示意。</footer>
 </main>
 <script src="./engine.js"></script>
 <script>
@@ -89,6 +92,46 @@ const el=id=>document.getElementById(id);
 const {duration,at}=TwinLesson;
 let seconds=0, playing=false,last=0;
 const set=(id,s)=>el(id).textContent=s;
+const copy={
+  zh:{heading:'数字孪生入门',subtitle:'离线教学 · 虚构数据 · 无设备连接',
+    title:'数字孪生入门 · 一件工件的 30 秒',materials:'备料',handoff:'交接',machining:'加工',inspection:'检验',
+    part:'工件',vehicle:'搬运车',scrub:'拖动时间轴查看交接',location:'工件位置',cnc:'机床',speed:'模拟转速',quality:'质检',
+    reset:'回到起点',result:'模拟结果',pass:'合格',reject:'隔离',rateHalf:'0.5 倍',rateOne:'1 倍',rateThree:'3 倍',
+    start:'开始',pause:'暂停',replay:'重播',resume:'继续',time:'播放时间（秒）',rate:'播放速度',
+    scene:'模拟小车把橙色工件送到机械臂，装入机床加工后送检',
+    footer:'按时间重新计算每个位置。换一个质检结果，再看末尾的工件去向。运动只作教学示意。'},
+  en:{heading:'Digital twin basics',subtitle:'Offline lesson · Fictional data · No device connection',
+    title:'Digital twin basics · One part in 30 seconds',materials:'Materials',handoff:'Handoff',machining:'Machining',inspection:'Inspection',
+    part:'Part',vehicle:'AGV',scrub:'Drag the timeline to inspect each handoff',location:'Part location',cnc:'CNC',speed:'Simulated spindle speed',quality:'Inspection',
+    reset:'Restart',result:'Simulated result',pass:'Pass',reject:'Quarantine',rateHalf:'0.5×',rateOne:'1×',rateThree:'3×',
+    start:'Start',pause:'Pause',replay:'Replay',resume:'Resume',time:'Playback time in seconds',rate:'Playback speed',
+    scene:'An AGV carries the orange part to a robot, which loads a CNC before the part goes to inspection',
+    footer:'Each position is calculated from the timeline. Change the inspection result to see where the part ends up. Motion is illustrative.'}
+};
+const stateEnglish={
+  '备料等待':'Awaiting material','小车前往交接位':'AGV to handoff','机械臂搬入机床':'Robot loading CNC','机床加工':'CNC machining',
+  '机械臂搬回小车':'Robot unloading CNC','小车前往检验位':'AGV to inspection','检验中':'Inspecting','隔离完成':'Quarantine complete',
+  '合格完成':'Inspection passed','小车':'AGV','机械臂':'Robot','机床':'CNC','空闲':'Idle','装料中':'Loading','加工中':'Machining',
+  '卸料中':'Unloading','检验位':'Inspection station','隔离区':'Quarantine','合格区':'Accepted parts','隔离':'Quarantine','合格':'Pass','未检验':'Not inspected'
+};
+const validLanguage=value=>value==='zh'||value==='en';
+const browserLanguage=()=>/^zh(?:[-_]|$)/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'en')?'zh':'en';
+let preferred=null;
+try{const stored=localStorage.getItem('sft.language');if(validLanguage(stored))preferred=stored}catch{}
+let language=preferred||browserLanguage();
+function translateState(value){return language==='en'?(stateEnglish[value]||value):value}
+function applyLanguage(){
+  const text=copy[language];
+  document.documentElement.lang=language==='zh'?'zh-CN':'en';
+  document.title=text.title;
+  for(const node of document.querySelectorAll('[data-copy]'))node.textContent=text[node.dataset.copy];
+  for(const id of ['scene','time','rate'])el(id).setAttribute('aria-label',text[id]);
+  set('language',language==='zh'?'English':'中文');
+  el('language').lang=language==='zh'?'en':'zh-CN';
+  el('language').title=language==='zh'?'切换到英文':'Switch to Chinese';
+  el('language').setAttribute('aria-label',language==='zh'?'English · 切换到英文':'中文 · Switch to Chinese');
+  render();
+}
 function render(){
   const r=at(seconds,el('result').value==='reject');
   const put=(id,x,y)=>el(id).setAttribute('transform','translate('+x+' '+y+')');
@@ -105,11 +148,11 @@ function render(){
   put('elbow',ex,ey);
   put('tool',0,retreat===1?23+5*Math.sin(seconds*6):0);
   el('lamp').setAttribute('fill',r.rpm?'#57c48e':'#bfcac6');
-  set('phase',r.phase);set('owner',r.owner);set('machine',r.cnc);
-  set('quality',r.quality);set('rpm',Math.round(r.rpm)+' rpm');
+  set('phase',translateState(r.phase));set('owner',translateState(r.owner));set('machine',translateState(r.cnc));
+  set('quality',translateState(r.quality));set('rpm',Math.round(r.rpm)+' rpm');
   set('clock',seconds.toFixed(1).padStart(4,'0')+' / '+duration+' s');
   el('time').value=seconds;
-  set('play',playing?'暂停':seconds>=duration?'重播':seconds>0?'继续':'开始');
+  set('play',copy[language][playing?'pause':seconds>=duration?'replay':seconds>0?'resume':'start']);
 }
 let frame;
 function tick(now){
@@ -126,6 +169,17 @@ el('play').onclick=()=>{
 el('time').oninput=e=>{pause();seconds=Number(e.target.value);render()};
 el('result').onchange=render;
 el('reset').onclick=()=>{pause();seconds=0;render()};
-render();
+el('language').onclick=()=>{
+  language=language==='zh'?'en':'zh';preferred=language;
+  try{localStorage.setItem('sft.language',language)}catch{}
+  applyLanguage();
+};
+window.addEventListener('languagechange',()=>{if(!preferred){language=browserLanguage();applyLanguage()}});
+window.addEventListener('storage',event=>{
+  if(event.key!=='sft.language'&&event.key!==null)return;
+  preferred=validLanguage(event.newValue)?event.newValue:null;
+  language=preferred||browserLanguage();applyLanguage();
+});
+applyLanguage();
 </script>
 </html>

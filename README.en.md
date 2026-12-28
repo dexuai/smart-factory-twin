@@ -4,19 +4,19 @@
 
 Follow an order for 18 flanges through a 3D machine shop. Select a machine to see what it is working on, or track one part from the raw material store through machining and inspection. You can replay any handoff and see why two parts end up in quarantine.
 
-![Factory overview showing five CNC machines in operation and four automated guided vehicles moving between two machining cells, storage and inspection](docs/images/factory-overview.png)
+![Factory overview showing five CNC machines in operation and four automated guided vehicles moving between two machining cells, storage and inspection](docs/images/factory-overview-en.png)
 
 *Work order WO-001 at 02:36. The panel on the right shows machining progress for each CNC. The bottom row counts parts at each stage. Both screenshots show the browser simulation running from this repository.*
 
+The demo opens in Chinese if Chinese is your browser’s preferred language, and in English otherwise. Select **English** or **中文** in the header to switch without restarting the order. The 3D demo and 2D tutorial share your choice when browser storage is available.
+
 ## Follow part P-04
 
-The demo interface is in Chinese. The labels below match the controls on screen.
+1. The demo opens with a batch in progress. Select **Restart** to see the first blank leave storage. To follow a specific part, open **Part tracking**, choose **P-04** and select **Follow**.
+2. Watch automated guided vehicle **AGV-04** deliver the blank to **CNC-04**. Select **Robot loading** in the event list to pause during the handoff. Drag the scene to see the gripper from another angle.
+3. Resume playback or jump to **Robot unloading** and **Dimensional check**. **AGV-01** takes the machined part to **QC-01**. After it passes inspection, P-04 goes into finished goods storage.
 
-1. The demo opens with a batch in progress. Select **从头播放** (restart) to see the first blank leave storage. To follow a specific part, open **工件追踪** (part tracking), choose **P-04** and select **跟拍** (follow).
-2. Watch automated guided vehicle **AGV-04** deliver the blank to **CNC-04**. Select **机械臂上料** (robot loading) in the event list to pause during the handoff. Drag the scene to see the gripper from another angle.
-3. Resume playback or jump to **机械臂下料** (robot unloading) and **尺寸检测** (dimensional inspection). **AGV-01** takes the machined part to **QC-01**. After it passes inspection, P-04 goes into finished goods storage.
-
-![An orange robot grips the blank for P-04 beside CNC-04, with a yellow AGV at the docking point and the part timeline on the right](docs/images/cnc-detail.png)
+![An orange robot grips the blank for P-04 beside CNC-04, with a yellow AGV at the docking point and the part timeline on the right](docs/images/cnc-detail-en.png)
 
 *At 01:12 the robot holds P-04 in front of CNC-04. The highlighted loading step began at 01:10.*
 
@@ -25,14 +25,14 @@ The demo interface is in Chinese. The labels below match the controls on screen.
 | Try this | What to look for |
 | --- | --- |
 | Finish the default order at **16×** speed. | Of 18 parts, 16 go into storage and P-07 and P-14 go to quarantine. The five CNCs process 4, 4, 4, 3 and 3 parts respectively. |
-| Select P-07 under **工件追踪**. | Jump to **尺寸检测** (inspection) and **隔离入库** (quarantine) and compare its route with P-04. |
-| Open **新建工单** (new order), enter 5 and choose **每第 3 件隔离** (quarantine every third part). Select **开始生产** (start). | Four parts pass and one goes to quarantine. Batch sizes range from 1 to 60. A new order replaces the current run. |
+| Select P-07 under **Part tracking**. | Jump to **Dimensional check** and **Quarantine** and compare its route with P-04. |
+| Open **+ New order**, enter 5 and choose **Quarantine every 3rd part**. Select **Start production**. | Four parts pass and one goes to quarantine. Batch sizes range from 1 to 60. A new order replaces the current run. |
 
-The two machining cells share four AGVs, nine robotic arms and two inspection stations. Select a machine, a label or a device under **生产总览** (production overview) for a close-up. Drag to rotate, right-drag to pan and use the wheel or pinch to zoom. Press Space to pause or resume and Esc to return to the overview.
+The two machining cells share four AGVs, nine robotic arms and two inspection stations. Select a machine, a label or a device under **Overview** for a close-up. Drag to rotate, right-drag to pan and use the wheel or pinch to zoom. Press Space to pause or resume and Esc to return to the overview.
 
 ## Run offline
 
-Extract the entire ZIP and keep the directory structure intact. Open the top-level `index.html` in a browser with WebGL 2 support. All runtime dependencies are included. The simulation runs offline. **GitHub 源码** opens the source repository in a new tab.
+Extract the entire ZIP and keep the directory structure intact. Open the top-level `index.html` in a browser with WebGL 2 support. All runtime dependencies are included. The simulation runs offline. **GitHub source** opens the source repository in a new tab.
 
 If the scene does not appear, check that hardware acceleration is enabled. If your browser blocks local scripts, run `python3 -m http.server 8080 --bind localhost` in the extracted folder and visit `localhost:8080`. For devices without WebGL 2, open the [2D tutorial](lesson/README.md).
 

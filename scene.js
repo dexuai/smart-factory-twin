@@ -78,7 +78,7 @@
       body.material=K.mat(result==='reject'?0xcf482a:result==='pass'?0x1da284:0xd68e32);
     }};
   }
-  function create(canvas,overlay,select){
+  function create(canvas,overlay,select,tr){
     const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
     renderer.shadowMap.enabled=true;
     renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -123,7 +123,12 @@
     const machineTags=F.machines.map((m,i)=>tag(F.id('CNC',i),'cnc',i,m.x,4,m.z));
     F.inspections.forEach((x,i)=>tag(F.id('QC',i),'qc',i,x,3.5,9.8));
     const carTags=cars.map((_,i)=>tag(F.id('AGV',i),'agv',i,0,1.92,0,'cart'));
-    tag('原料库','raw',0,-21,3.68,-2,'area');tag('成品库','store',0,-12.6,3.45,11.8,'area');
+    const rawTag=tag('','raw',0,-21,3.68,-2,'area');
+    const storeTag=tag('','store',0,-12.6,3.45,11.8,'area');
+    function translate(){
+      rawTag.el.textContent=tr('原料库');
+      storeTag.el.textContent=tr('成品库');
+    }
     const focusTag=tag('','part',0,0,0,0,'part');
     const ring=new T.Mesh(new T.RingGeometry(1.27,1.34,64),new T.MeshBasicMaterial({color:0x27faad,side:T.DoubleSide}));
     ring.rotation.x=-pi/2;scene.add(ring);
@@ -239,7 +244,7 @@
         }
       }
       focusTag.x=visible[0];focusTag.z=visible[2];focusTag.y=visible[1]+1.26;focusTag.i=part.i;
-      focusTag.el.textContent=part.code+' · '+traced.detail;
+      focusTag.el.textContent=part.code+' · '+tr(traced.detail);
       const k=first?1:1-Math.exp(-dt*9);
       first=false;
       yaw+=Math.atan2(Math.sin(goal.yaw-yaw),Math.cos(goal.yaw-yaw))*k;
@@ -270,7 +275,7 @@
       }
       renderer.render(scene,camera);
     }
-    return {draw,focus,track,scale,tags(b){showTags=b},paths(b){showRoute=b}};
+    return {draw,focus,track,scale,translate,tags(b){showTags=b},paths(b){showRoute=b}};
   }
   window.makeWorkshop=create;
 })(THREE,Kit,FactoryFlow,Equipment);

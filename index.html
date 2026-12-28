@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>数字孪生工厂 · 三维社区版</title>
+<title data-en="Factory Digital Twin · 3D Community Edition">数字孪生工厂 · 三维社区版</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <svg class="plantIcon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V13l9-5v6l9-5v6l2-11h4l2 23zM9 21h2m4 0h2m4 0h2"/></svg>
-  <h1>数字孪生工厂</h1><span class="edition">三维社区版</span>
-  <span class="divider"></span><span class="lineName">精密加工车间</span><span id="status">仿真运行中</span>
-  <a class="github" href="https://github.com/dexuai/smart-factory-twin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 开源仓库，查看并下载源码（在新标签页打开）" title="在 GitHub 查看并下载源码">GitHub<span> 源码</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg></a>
-  <button class="help" id="help">操作指南</button>
-  <button class="primary" id="order">＋ 新建工单</button>
+  <h1 data-en="Factory Digital Twin">数字孪生工厂</h1><span class="edition" data-en="3D Community Edition">三维社区版</span>
+  <span class="divider"></span><span class="lineName" data-en="Precision Machining">精密加工车间</span><span id="status">仿真运行中</span>
+  <a class="github" href="https://github.com/dexuai/smart-factory-twin" target="_blank" rel="noopener noreferrer" aria-label="GitHub 开源仓库，查看并下载源码（在新标签页打开）" title="在 GitHub 查看并下载源码">GitHub<span data-en=" source"> 源码</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></svg></a>
+  <button id="language" type="button" title="切换到英文" aria-label="切换到英文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="en">English</span></button>
+  <button class="help" id="help" data-en="Guide">操作指南</button>
+  <button class="primary" id="order" data-en="+ New order">＋ 新建工单</button>
 </header>
 <main>
   <div class="left">
@@ -22,18 +23,18 @@
       <canvas id="webgl" aria-label="五台数控机床、AGV、机械臂与质检线的可旋转三维场景"></canvas>
       <div id="labels"></div>
       <nav class="views" aria-label="场景视角">
-        <button data-camera="all" class="active">全厂</button><button data-camera="top">俯视</button><button data-camera="raw">原料库</button><button data-camera="cnc">加工区</button><button data-camera="qc">质检区</button><button data-camera="store">成品库</button>
+        <button data-camera="all" class="active" data-en="Factory">全厂</button><button data-camera="top" data-en="Top">俯视</button><button data-camera="raw" data-en="Materials">原料库</button><button data-camera="cnc" data-en="CNC">加工区</button><button data-camera="qc" data-en="QC">质检区</button><button data-camera="store" data-en="Storage">成品库</button>
       </nav>
       <div class="toggles">
-        <button id="tags" aria-pressed="true" title="显示或隐藏设备编号">标牌</button>
-        <button id="routes" aria-pressed="true" title="显示或隐藏运输路线">路线</button>
+        <button id="tags" aria-pressed="true" title="显示或隐藏设备编号" data-en="Labels">标牌</button>
+        <button id="routes" aria-pressed="true" title="显示或隐藏运输路线" data-en="Routes">路线</button>
         <button id="expand" aria-label="展开场景" title="展开场景"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
       </div>
       <div class="zoom"><button id="in" aria-label="放大">＋</button><button id="out" aria-label="缩小">−</button><button id="home" title="回到全厂" aria-label="回到全厂"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button></div>
       <div id="focusInfo" hidden></div>
-      <div class="hint">拖动旋转　右键平移　滚轮缩放</div>
+      <div class="hint" data-en="Drag to rotate · Right-drag to pan · Scroll to zoom">拖动旋转　右键平移　滚轮缩放</div>
       <button id="follow" class="follow"><svg viewBox="0 0 24 24"><path d="M3 5h12v14H3zM15 10l6-4v12l-6-4"/></svg>跟拍一件</button>
-      <div id="error" hidden>三维场景未启动。请确认已完整解压，使用启用 WebGL 2 的浏览器打开。也可以打开 <a href="lesson/index.html">二维教学版</a>。</div>
+      <div id="error" hidden data-en="3D view unavailable. Extract the whole ZIP and open it in a browser with WebGL 2, or try the ">三维场景未启动。请确认已完整解压，使用启用 WebGL 2 的浏览器打开。也可以打开 <a href="lesson/index.html" data-en="2D tutorial">二维教学版</a><span data-en=".">。</span></div>
     </div>
     <section class="transport" aria-label="仿真控制">
       <input type="range" id="seek" aria-label="仿真进度" min="0" max="100" step="any" value="0">
@@ -41,46 +42,46 @@
         <button id="play" class="primary" aria-label="暂停"></button>
         <span class="clock" id="time"></span>
         <div id="rates"><button>0.5×</button><button>1×</button><button class="active">2×</button><button>4×</button><button>8×</button><button>16×</button></div>
-        <button id="restart">从头播放</button>
+        <button id="restart" data-en="Restart">从头播放</button>
       </div>
     </section>
     <section id="ledger" aria-label="整单在制分布"></section>
   </div>
   <aside>
-    <nav class="tabs"><button class="active" data-tab="summary">生产总览</button><button data-tab="parts">工件追踪</button><button data-tab="log">事件记录</button></nav>
+    <nav class="tabs"><button class="active" data-tab="summary" data-en="Overview">生产总览</button><button data-tab="parts" data-en="Part tracking">工件追踪</button><button data-tab="log" data-en="Event log">事件记录</button></nav>
     <section id="summary">
       <div class="order">
-        <div class="line"><strong id="batch"></strong><span>法兰盘</span></div>
+        <div class="line"><strong id="batch"></strong><span data-en="Flanges">法兰盘</span></div>
         <div class="line"><div class="volume"><b id="done"></b><span id="of"></span></div><strong id="pct"></strong></div>
         <div class="bar"><i id="progress"></i></div><div id="quality"></div>
       </div>
       <div id="devices"></div>
     </section>
     <section id="parts" hidden>
-      <div class="pick"><label for="part">选择工件</label><select id="part"></select><button id="track" class="primary">跟拍</button></div>
+      <div class="pick"><label for="part" data-en="Part">选择工件</label><select id="part"></select><button id="track" class="primary" data-en="Follow">跟拍</button></div>
       <div id="partNow"></div><div id="steps"></div>
     </section>
     <section id="log" hidden></section>
-    <footer>本地仿真数据 <span>·</span> <a href="lesson/index.html">二维教学版 ↗</a></footer>
+    <footer data-en="Simulated data ">本地仿真数据 <span>·</span> <a href="lesson/index.html" data-en="2D tutorial ↗">二维教学版 ↗</a></footer>
   </aside>
 </main>
 <dialog id="newOrder">
-  <h2>新建仿真工单</h2>
-  <p>从原料库开始，按固定节拍将法兰盘依次送到五台机床。</p>
-  <label>加工数量（1–60 件）<input id="qty" type="number" min="1" max="60" value="18" required></label>
-  <label>模拟质检规则<select id="qualityMode"><option value="7">每第 7 件隔离</option><option value="5">每第 5 件隔离</option><option value="3">每第 3 件隔离</option><option value="0">全部合格</option></select></label>
-  <p>开始新工单会替换当前演示进度。</p>
-  <div class="actions"><button data-close>取消</button><button id="start" class="primary">开始生产</button></div>
+  <h2 data-en="New work order">新建仿真工单</h2>
+  <p data-en="Blanks leave storage at fixed intervals and go to each of the five CNCs in turn.">从原料库开始，按固定节拍将法兰盘依次送到五台机床。</p>
+  <label data-en="Batch size (1–60 parts)">加工数量（1–60 件）<input id="qty" type="number" min="1" max="60" value="18" required></label>
+  <label data-en="Inspection rule">模拟质检规则<select id="qualityMode"><option value="7" data-en="Quarantine every 7th part">每第 7 件隔离</option><option value="5" data-en="Quarantine every 5th part">每第 5 件隔离</option><option value="3" data-en="Quarantine every 3rd part">每第 3 件隔离</option><option value="0" data-en="Pass all parts">全部合格</option></select></label>
+  <p data-en="Starting a new order replaces the current run.">开始新工单会替换当前演示进度。</p>
+  <div class="actions"><button data-close data-en="Cancel">取消</button><button id="start" class="primary" data-en="Start production">开始生产</button></div>
 </dialog>
 <dialog id="guide">
-  <h2>查看一件工件的旅程</h2>
-  <p>初次打开会从生产中段开始。点「从头播放」看首件出库，或点「跟拍一件」随工件移动。每次换料时，小车先送来下一个毛坯，机械臂暂存毛坯、取出上一件，再把新料装入机床。</p>
-  <p>点机床、机器人、车辆或标牌可看近景。拖动旋转，右键平移，滚轮或双指缩放。按空格暂停或播放，按 Esc 返回全厂。</p>
-  <p>「工件追踪」中可选择任一工件，点击节点回看上料、切削、质检与回库。时间轴可前后拖动，演示中途也能查看后续模拟结果。</p>
-  <p>本程序使用虚构工单和固定节拍，未连接物理设备。工件入库后按数量记录。货架与包装箱为示意布景。</p>
-  <div class="actions"><button class="primary" data-close>知道了</button></div>
+  <h2 data-en="Follow a part through the factory">查看一件工件的旅程</h2>
+  <p data-en="The demo opens mid-batch. Select Restart to see the first blank leave storage, or Follow part to move with it. At a changeover, the robot sets the new blank aside, unloads the last part, then loads the blank.">初次打开会从生产中段开始。点「从头播放」看首件出库，或点「跟拍一件」随工件移动。每次换料时，小车先送来下一个毛坯，机械臂暂存毛坯、取出上一件，再把新料装入机床。</p>
+  <p data-en="Select a machine, robot, vehicle or label for a closer look. Drag to rotate, right-drag to pan and scroll or pinch to zoom. Press Space to pause or resume and Esc to return to the factory view.">点机床、机器人、车辆或标牌可看近景。拖动旋转，右键平移，滚轮或双指缩放。按空格暂停或播放，按 Esc 返回全厂。</p>
+  <p data-en="In Part tracking, choose a part and select an event to replay it. Drag the timeline in either direction to see past or future steps.">「工件追踪」中可选择任一工件，点击节点回看上料、切削、质检与回库。时间轴可前后拖动，演示中途也能查看后续模拟结果。</p>
+  <p data-en="This simulation uses fictional orders and fixed timings. No physical devices are connected. Inventory is tracked by count. Shelves and boxes illustrate the layout.">本程序使用虚构工单和固定节拍，未连接物理设备。工件入库后按数量记录。货架与包装箱为示意布景。</p>
+  <div class="actions"><button class="primary" data-close data-en="Got it">知道了</button></div>
 </dialog>
-<noscript>请开启浏览器 JavaScript。</noscript>
+<noscript>请开启浏览器 JavaScript。 Please enable JavaScript.</noscript>
 <script src="vendor/three.min.js"></script><script src="kit.js"></script>
 <script src="flow.js"></script><script src="equipment.js"></script>
 <script src="hall.js"></script><script src="scene.js"></script><script src="app.js"></script>
