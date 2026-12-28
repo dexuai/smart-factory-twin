@@ -20,7 +20,10 @@ h1{font-size:20px;margin:0;letter-spacing:.04em}
 #status{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:12px;background:var(--mint);color:var(--green);padding:5px 9px;border-radius:4px}
 #status:before,.indicator:before,.tag:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#11a37a}
 #status.stopped:before,.indicator.idle:before,.tag:not(.run):before{background:#a3b3b3}
-.help{margin-left:auto}
+.github{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:8px 10px;border-radius:6px;font-weight:600;color:#005d4c;text-decoration:none;white-space:nowrap}
+.github svg{width:15px;height:15px}
+.github:hover{background:var(--mint)}
+.github:focus-visible{outline:2px solid #005d4c;outline-offset:2px}
 main{display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,23.8vw,380px);gap:var(--gap);height:calc(100dvh - 64px);min-height:650px;padding:var(--gap)}
 .left,aside{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:0;min-width:0}
 .left{display:flex;flex-direction:column}
@@ -122,8 +125,10 @@ body.expanded aside,body.expanded .top,body.expanded #ledger{display:none}
  .expanded .viewport{height:auto;flex:1}
  .top{padding:0 14px;gap:10px}.lineName,.divider{display:none}
 }
+@media(max-width:740px){.edition{display:none}}
 @media(max-width:660px){
- .top{height:53px;padding:0 10px;gap:7px}.plantIcon{width:24px}.edition{display:none}
+ .top{height:53px;padding:0 10px;gap:7px}.plantIcon{width:24px}
+ .github{font-size:12px;padding:8px 5px;gap:3px}
  h1{font-size:16px;letter-spacing:0}.top button{font-size:12px;padding:7px}#status{font-size:10px;padding:3px 6px;gap:4px}
  .views{left:5px;top:6px;padding:3px;font-size:11px;gap:0}.views button{padding:6px}
  .toggles{top:auto;right:auto;bottom:8px;left:7px;font-size:11px;padding:2px}
@@ -143,4 +148,7 @@ body.expanded aside,body.expanded .top,body.expanded #ledger{display:none}
  .device-group{padding-bottom:7px}.volume{padding:5px 0}.volume b{font-size:26px}footer{padding:8px}
  .tabs button{padding:12px 3px 10px}
 }
-@media(max-width:395px){.plantIcon{display:none}#status{font-size:0;padding:0;background:none}.help{padding:5px}.views button{padding:5px}}
+@media(max-width:510px){.plantIcon,.github span{display:none}}
+@media(max-width:425px){#status{font-size:0;padding:0;background:none}}
+@media(max-width:395px){.top{gap:4px;padding:0 8px}.views button{padding:5px}}
+@media(max-width:350px){.top{gap:2px;padding:0 5px}.top h1{font-size:15px}.top button{padding:7px 4px}.github svg{display:none}}

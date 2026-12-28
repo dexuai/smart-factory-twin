@@ -1,0 +1,62 @@
+# Smart Factory Digital Twin · 3D Community Edition
+
+**[Try the live demo](https://sftdemo.dexuai.com/)** · [Download source ZIP](https://github.com/dexuai/smart-factory-twin/archive/refs/heads/main.zip) · [简体中文](README.md)
+
+Follow an order for 18 flanges through a 3D machine shop. Select a machine to see what it is working on, or track one part from the raw material store through machining and inspection. You can replay any handoff and see why two parts end up in quarantine.
+
+![Factory overview showing five CNC machines in operation and four automated guided vehicles moving between two machining cells, storage and inspection](docs/images/factory-overview.png)
+
+*Work order WO-001 at 02:36. The panel on the right shows machining progress for each CNC. The bottom row counts parts at each stage. Both screenshots show the browser simulation running from this repository.*
+
+## Follow part P-04
+
+The demo interface is in Chinese. The labels below match the controls on screen.
+
+1. The demo opens with a batch in progress. Select **从头播放** (restart) to see the first blank leave storage. To follow a specific part, open **工件追踪** (part tracking), choose **P-04** and select **跟拍** (follow).
+2. Watch automated guided vehicle **AGV-04** deliver the blank to **CNC-04**. Select **机械臂上料** (robot loading) in the event list to pause during the handoff. Drag the scene to see the gripper from another angle.
+3. Resume playback or jump to **机械臂下料** (robot unloading) and **尺寸检测** (dimensional inspection). **AGV-01** takes the machined part to **QC-01**. After it passes inspection, P-04 goes into finished goods storage.
+
+![An orange robot grips the blank for P-04 beside CNC-04, with a yellow AGV at the docking point and the part timeline on the right](docs/images/cnc-detail.png)
+
+*At 01:12 the robot holds P-04 in front of CNC-04. The highlighted loading step began at 01:10.*
+
+## Try another order
+
+| Try this | What to look for |
+| --- | --- |
+| Finish the default order at **16×** speed. | Of 18 parts, 16 go into storage and P-07 and P-14 go to quarantine. The five CNCs process 4, 4, 4, 3 and 3 parts respectively. |
+| Select P-07 under **工件追踪**. | Jump to **尺寸检测** (inspection) and **隔离入库** (quarantine) and compare its route with P-04. |
+| Open **新建工单** (new order), enter 5 and choose **每第 3 件隔离** (quarantine every third part). Select **开始生产** (start). | Four parts pass and one goes to quarantine. Batch sizes range from 1 to 60. A new order replaces the current run. |
+
+The two machining cells share four AGVs, nine robotic arms and two inspection stations. Select a machine, a label or a device under **生产总览** (production overview) for a close-up. Drag to rotate, right-drag to pan and use the wheel or pinch to zoom. Press Space to pause or resume and Esc to return to the overview.
+
+## Run offline
+
+Extract the entire ZIP and keep the directory structure intact. Open the top-level `index.html` in a browser with WebGL 2 support. All runtime dependencies are included. The simulation runs offline. **GitHub 源码** opens the source repository in a new tab.
+
+If the scene does not appear, check that hardware acceleration is enabled. If your browser blocks local scripts, run `python3 -m http.server 8080 --bind localhost` in the extracted folder and visit `localhost:8080`. For devices without WebGL 2, open the [2D tutorial](lesson/README.md).
+
+## How the simulation works
+
+| Source | Responsibility |
+| --- | --- |
+| [flow.js](flow.js) | Computes part positions, vehicle routes, robot handoffs, machining and inspection results on a shared timeline. Scrub in either direction to replay events. |
+| [hall.js](hall.js), [equipment.js](equipment.js), [kit.js](kit.js) | Build the factory, storage areas and equipment from geometric primitives. |
+| [scene.js](scene.js), [app.js](app.js) | Animate the simulated state and handle orders, camera controls, part tracking and the event log. |
+
+The AGVs take turns using a shared route with branches. During a changeover, a robot sets the next blank aside, removes the finished part and loads the blank. Some vehicles travel empty at the beginning and end of a batch. Inventory is tracked by count. Shelves and boxes illustrate the layout.
+
+**Scope** — The community edition uses fictional work orders, simplified geometry, fixed cycle times and inspection outcomes based on part numbers. It does not connect to or control physical equipment. Production scheduling algorithms and safety interlocks are outside its scope. Do not use simulation results to estimate actual throughput or assess machine safety.
+
+## Tests and license
+
+With Node.js 18 or later, run both commands from the repository root. No package installation is required.
+
+```sh
+node test.cjs
+node lesson/test.cjs
+```
+
+The tests cover part handoffs, resource use, vehicle spacing, inventory counts, inspection routing and reproducible playback.
+
+The community edition uses the [MIT License](LICENSE). The bundled Three.js 0.169.0 includes its [original license](vendor/three.LICENSE). The offline bundle in `vendor/three.min.js` was built from the three npm package’s `build/three.module.js` with esbuild 0.21.5 and `--format=iife --global-name=THREE --minify --legal-comments=inline`. No rebuild is needed to run the demo.
