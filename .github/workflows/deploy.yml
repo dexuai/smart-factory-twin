@@ -16,6 +16,8 @@ jobs:
     if: github.repository == 'dexuai/smart-factory-twin' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    env:
+      DEPLOY_AGENT: 'DexuAI-Factory-Deploy/1.0 (+https://github.com/dexuai/smart-factory-twin)'
     environment:
       name: sftdemo
       url: https://sftdemo.dexuai.com/
@@ -61,6 +63,7 @@ jobs:
                   input=body, pass_fds=(pem.fileno(),)).hex()
           url = 'https://sftdemo.dexuai.com/__publish'
           req = urllib.request.Request(url, body, {'Content-Type': 'application/octet-stream',
+                                                   'User-Agent': os.environ['DEPLOY_AGENT'],
                                                    'X-SFT-Signature': signature})
           with urllib.request.urlopen(req, timeout=60) as response:
               assert response.status == 200 and response.read().decode() == sha
@@ -74,7 +77,9 @@ jobs:
           for path, url in [('index.html', ''), ('lesson/index.html', 'lesson/'), ('app.js', 'app.js')]:
               expected = subprocess.check_output(['git', 'show', sha + ':' + path])
               for i in range(24):
-                  with urllib.request.urlopen('https://sftdemo.dexuai.com/' + url, timeout=20) as r:
+                  req = urllib.request.Request('https://sftdemo.dexuai.com/' + url,
+                                               headers={'User-Agent': os.environ['DEPLOY_AGENT']})
+                  with urllib.request.urlopen(req, timeout=20) as r:
                       if r.headers.get('X-Demo-Commit') == sha and r.read() == expected:
                           print('Verified', path, sha)
                           break
