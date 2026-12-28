@@ -1,6 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dexu-reverse.svg">
+  <img src="docs/images/dexu.svg" width="163" alt="DEXU · 德旭智联">
+</picture>
+
 # 智能制造数字孪生工厂 · 三维社区版
 
-**[在线体验三维工厂](https://sftdemo.dexuai.com/)** · [下载源码 ZIP](https://github.com/dexuai/smart-factory-twin/archive/refs/heads/main.zip) · [English](README.en.md)
+**[在线体验三维工厂](https://sftdemo.dexuai.com/)** · [下载源码 ZIP](https://github.com/dexuai/smart-factory-twin/archive/refs/heads/main.zip) · [English](README.en.md) · [联系德旭智联](#联系德旭智联)
 
 一张 18 件法兰盘的工单，五台机床怎样分工？哪辆小车把工件送去检测？不合格品最后去了哪里？打开三维车间，点一台设备看当前动作，或选一件工件回放它从毛坯出库到质检入库的全过程。
 
@@ -29,6 +34,22 @@
 | 点 **新建工单**，数量填 5，选择 **每第 3 件隔离** | 4 件合格、1 件隔离。批量可设为 1 至 60 件，新工单会替换当前进度。 |
 
 车间有两个加工岛、5 台 CNC、4 辆 AGV、9 台机械臂和 2 个质检工位。点击设备、标牌或 **生产总览** 中的设备名称可看近景。拖动旋转，右键拖动平移，滚轮或双指缩放。按空格暂停或播放，按 Esc 返回全厂。
+
+## 联系德旭智联
+
+想为自己的工厂搭建数字孪生？可以先告诉我们设备型号、工序和希望解决的问题。比如，怎样看出 CNC 在等料，怎样追溯某件产品的质检记录？我们可以一起评估设备接入方式和试点范围。
+
+**深圳德旭智联科技有限公司**
+
+商务电话　+86 186 7559 5606
+
+业务邮箱　[business@dexuai.com](mailto:business@dexuai.com)
+
+官网　[dexuai.com](https://dexuai.com)
+
+<img src="docs/images/dexu-wechat.png" alt="德旭智联微信客服二维码" width="135">
+
+微信扫码咨询，或在演示页顶部点击 **联系德旭智联** 拨打电话、发送邮件。
 
 ## 离线运行
 
@@ -59,4 +80,6 @@ node lesson/test.cjs
 
 测试覆盖工件交接、设备占用、车辆间距、数量守恒、质检分流和回放一致性。
 
-社区版采用 [MIT 许可证](LICENSE)。Three.js 0.169.0 的[原许可声明](vendor/three.LICENSE)随包提供。离线库由 esbuild 0.21.5 将 npm 包 three 的 `build/three.module.js` 以 `--format=iife --global-name=THREE --minify --legal-comments=inline` 打包为 `vendor/three.min.js`。运行示例无需重新打包。
+社区版代码采用 [MIT 许可证](LICENSE)。Three.js 0.169.0 的[原许可声明](vendor/three.LICENSE)随包提供。离线库由 esbuild 0.21.5 将 npm 包 three 的 `build/three.module.js` 以 `--format=iife --global-name=THREE --minify --legal-comments=inline` 打包为 `vendor/three.min.js`。运行示例无需重新打包。
+
+德旭智联标志和微信客服二维码用于标识项目来源和商务联系，不属于上述代码许可范围。

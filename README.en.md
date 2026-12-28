@@ -1,6 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dexu-reverse.svg">
+  <img src="docs/images/dexu.svg" width="163" alt="DEXU · 德旭智联">
+</picture>
+
 # Smart Factory Digital Twin · 3D Community Edition
 
-**[Try the live demo](https://sftdemo.dexuai.com/)** · [Download source ZIP](https://github.com/dexuai/smart-factory-twin/archive/refs/heads/main.zip) · [简体中文](README.md)
+**[Try the live demo](https://sftdemo.dexuai.com/)** · [Download source ZIP](https://github.com/dexuai/smart-factory-twin/archive/refs/heads/main.zip) · [简体中文](README.md) · [Contact DEXU](#contact-dexu)
 
 Follow an order for 18 flanges through a 3D machine shop. Select a machine to see what it is working on, or track one part from the raw material store through machining and inspection. You can replay any handoff and see why two parts end up in quarantine.
 
@@ -29,6 +34,22 @@ The demo opens in Chinese if Chinese is your browser’s preferred language, and
 | Open **+ New order**, enter 5 and choose **Quarantine every 3rd part**. Select **Start production**. | Four parts pass and one goes to quarantine. Batch sizes range from 1 to 60. A new order replaces the current run. |
 
 The two machining cells share four AGVs, nine robotic arms and two inspection stations. Select a machine, a label or a device under **Overview** for a close-up. Drag to rotate, right-drag to pan and use the wheel or pinch to zoom. Press Space to pause or resume and Esc to return to the overview.
+
+## Contact DEXU
+
+Planning a digital twin for your factory? Tell us which machines you use and what you want to improve. For example, do you need to see when a CNC is waiting for material or trace a part’s inspection history? We can help assess connectivity and define a pilot for your production line.
+
+**Business inquiries**
+
+Phone · +86 186 7559 5606
+
+Email · [business@dexuai.com](mailto:business@dexuai.com)
+
+Website · [dexuai.com](https://dexuai.com)
+
+<img src="docs/images/dexu-wechat.png" alt="Scan with WeChat to contact DEXU" width="135">
+
+Scan with WeChat or select **Contact DEXU** at the top of the demo to call or email us.
 
 ## Run offline
 
@@ -59,4 +80,6 @@ node lesson/test.cjs
 
 The tests cover part handoffs, resource use, vehicle spacing, inventory counts, inspection routing and reproducible playback.
 
-The community edition uses the [MIT License](LICENSE). The bundled Three.js 0.169.0 includes its [original license](vendor/three.LICENSE). The offline bundle in `vendor/three.min.js` was built from the three npm package’s `build/three.module.js` with esbuild 0.21.5 and `--format=iife --global-name=THREE --minify --legal-comments=inline`. No rebuild is needed to run the demo.
+The community edition code uses the [MIT License](LICENSE). The bundled Three.js 0.169.0 includes its [original license](vendor/three.LICENSE). The offline bundle in `vendor/three.min.js` was built from the three npm package’s `build/three.module.js` with esbuild 0.21.5 and `--format=iife --global-name=THREE --minify --legal-comments=inline`. No rebuild is needed to run the demo.
+
+The DEXU logos and WeChat contact code identify the project and its business contact. They are separate from the code covered by the MIT license.

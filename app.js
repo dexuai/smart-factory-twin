@@ -227,6 +227,11 @@
   function modal(id){
     beforeModal=playing;playing=false;$(id).showModal();lastPaint=-1;
   }
+  $('contact').onclick=()=>modal('inquiry');
+  many('dialog').forEach(d=>{
+    d.onclose=()=>{playing=beforeModal&&time<plan.duration;lastPaint=-1};
+    d.querySelector('[data-close]').onclick=()=>d.close();
+  });
   translatePage();
   try{view=window.makeWorkshop($('webgl'),$('labels'),focus,tr)}
   catch(err){$('error').hidden=false;$('status').textContent=tr('场景未启动');console.error(err);return}
@@ -259,10 +264,6 @@
   });
   $('help').onclick=()=>modal('guide');
   $('order').onclick=()=>modal('newOrder');
-  many('dialog').forEach(d=>{
-    d.onclose=()=>{playing=beforeModal&&time<plan.duration;lastPaint=-1};
-    d.querySelector('[data-close]').onclick=()=>d.close();
-  });
   $('start').onclick=()=>{
     if(!$('qty').reportValidity())return;
     plan=F.plan(Number($('qty').value),Number($('qualityMode').value));batch++;
