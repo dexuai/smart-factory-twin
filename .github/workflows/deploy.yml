@@ -1,0 +1,84 @@
+name: Deploy factory demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sftdemo-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'dexuai/smart-factory-twin' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: sftdemo
+      url: https://sftdemo.dexuai.com/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check both simulations
+        run: |
+          node test.cjs
+          node lesson/test.cjs
+      - name: Check the current main branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Publish the approved static files
+        env:
+          SFT_KEY: ${{ secrets.SFT_PUBLISH_KEY }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, subprocess, tempfile, time, urllib.request
+          sha = os.environ['GITHUB_SHA']
+          key = os.environ.pop('SFT_KEY')
+          files = (
+              'index.html style.css app.js kit.js scene.js equipment.js flow.js hall.js '
+              'lesson/index.html lesson/engine.js vendor/three.min.js vendor/three.LICENSE LICENSE'
+          ).split()
+          chunks, sizes = [], {}
+          for path in files:
+              entry = subprocess.check_output(['git', 'ls-tree', sha, '--', path])
+              assert entry.startswith(b'100644 blob '), path
+              data = subprocess.check_output(['git', 'show', sha + ':' + path])
+              assert data, path
+              chunks.append(data)
+              sizes[path] = len(data)
+          meta = dict(sha=sha, at=int(time.time()), sizes=sizes)
+          body = json.dumps(meta).encode() + b'\n' + b''.join(chunks)
+          with tempfile.TemporaryFile() as pem:
+              pem.write(key.encode())
+              pem.seek(0)
+              signature = subprocess.check_output(
+                  ['openssl', 'dgst', '-sha256', '-sign', '/proc/self/fd/' + str(pem.fileno())],
+                  input=body, pass_fds=(pem.fileno(),)).hex()
+          url = 'https://sftdemo.dexuai.com/__publish'
+          req = urllib.request.Request(url, body, {'Content-Type': 'application/octet-stream',
+                                                   'X-SFT-Signature': signature})
+          with urllib.request.urlopen(req, timeout=60) as response:
+              assert response.status == 200 and response.read().decode() == sha
+          print('Published', sha, len(files), 'files')
+          PY
+      - name: Verify the live revision and file contents
+        run: |
+          python3 -I - <<'PY'
+          import os, subprocess, time, urllib.request
+          sha = os.environ['GITHUB_SHA']
+          for path, url in [('index.html', ''), ('lesson/index.html', 'lesson/'), ('app.js', 'app.js')]:
+              expected = subprocess.check_output(['git', 'show', sha + ':' + path])
+              for i in range(24):
+                  with urllib.request.urlopen('https://sftdemo.dexuai.com/' + url, timeout=20) as r:
+                      if r.headers.get('X-Demo-Commit') == sha and r.read() == expected:
+                          print('Verified', path, sha)
+                          break
+                  time.sleep(5)
+              else:
+                  raise SystemExit('Live version mismatch: ' + path)
+          PY
